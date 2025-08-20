@@ -1,0 +1,397 @@
+@font-face {
+  font-family: "Bonheur Royale";
+  src: url("fonts/BonheurRoyale-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Bon";
+  src: url("fonts/heading.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Bona";
+  src: url("67c7c873dcbabf9fbbce3654_LA IvyPrestoDisplay-ThinItalic.woff2")
+    format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: "Bonheur Royale", serif;
+  margin: 0;
+  padding: 0;
+}
+
+.hero-title {
+  position: absolute;
+  top: -20px;
+  left: 0px;
+  color: #fff;
+  font-family: "Bon", serif;
+  font-size: 15rem;
+  z-index: 20;
+  font-weight: 100;
+  width: 100%;
+  height: 100%;
+}
+/* Coma animated section styles */
+.coma {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  background: linear-gradient(90deg, #2d1e1b 0%, #6e3c1b 100%);
+  color: #fff;
+  font-size: 2rem;
+  font-family: "Playfair Display", serif;
+  border-radius: 24px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  margin: 40px 0;
+  padding: 32px;
+  transition: all 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.coma.animated {
+  background: linear-gradient(90deg, #6e3c1b 0%, #2d1e1b 100%);
+  color: #ffd700;
+  transform: scale(1.05) rotate(-2deg);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.hero-title .line {
+  display: block;
+  color: #fff;
+}
+
+.line-small {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 15rem;
+  font-weight: 200;
+  font-family: "Bona", serif;
+}
+.line-large {
+  position: absolute;
+  top: 0;
+  left: 10;
+  font-size: 15rem;
+  font-weight: 200;
+  font-family: "Bona", serif;
+}
+.line-xlarge {
+  position: absolute;
+  bottom: 0;
+  right: 5;
+  font-size: 15rem;
+  font-weight: 200;
+  font-family: "Bona", serif;
+}
+
+.img1 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+}
+.hero-copy {
+  position: absolute;
+  left: 12%;
+  top: 44%;
+  z-index: 22;
+  width: clamp(220px, 26vw, 420px);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 460px;
+}
+.arch {
+  position: absolute;
+  left: 50%;
+  top: 25%;
+  transform: translate(-50%, -10%);
+  width: min(480px, 30vw);
+  height: calc(min(480px, 50vw) * 1.15);
+  overflow: hidden;
+  border-radius: 40% 40% 0 0 / 70% 70% 0 0;
+  z-index: 15;
+  background-size: cover;
+  background-position: center;
+  background-image: url("./img2.avif");
+  will-change: transform, width, height, border-radius;
+}
+.background-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 0.92;
+}
+.dome-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+.content {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2rem;
+  min-height: 100vh;
+}
+
+/* Welcome text */
+.welcome-text {
+  height: 100px;
+  width: 100px;
+  background-color: rgb(162, 123, 40);
+  z-index: 50;
+}
+.all {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  position: absolute;
+  z-index: 50;
+}
+.black h1 {
+  position: absolute;
+  top: 35%;
+  left: 37%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(to right, #d6b77a, #f7eec8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text; /* for Firefox */
+  color: transparent;
+  font-size: 8rem;
+  text-align: center;
+  font-family: "Bona", serif;
+}
+.black img {
+  position: absolute;
+  top: 50%;
+  left: -50%; /* center horizontally */
+  transform: translate(-50%, -50%);
+  height: 180px;
+  width: 250px;
+  z-index: 50;
+  opacity: 1; /* start hidden */
+}
+.black .img33 {
+  position: absolute;
+  top: 22%;
+  left: 60%;
+  width: 250px;
+  height: 180px;
+  overflow: hidden;
+}
+.blue img {
+  position: absolute;
+  top: 50%;
+  left: -50%; /* center horizontally */
+  transform: translate(-50%, -50%);
+  height: 180px;
+  width: 250px;
+  z-index: 50;
+  opacity: 1; /* start hidden */
+}
+.blue .img44 {
+  position: absolute;
+  top: 50%;
+  left: 33%;
+  width: 250px;
+  height: 180px;
+  overflow: hidden;
+}
+.blue h1 {
+  position: absolute;
+  top: 60%;
+  left: 70%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(to right, #d6b77a, #f7eec8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text; /* for Firefox */
+  color: transparent;
+  font-size: 8rem;
+  text-align: center;
+  font-family: "Bona", serif;
+}
+.gray h1 {
+  position: absolute;
+  top: 80%;
+  left: 33%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(to right, #d6b77a, #f7eec8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text; /* for Firefox */
+  color: transparent;
+  font-size: 8rem;
+  text-align: center;
+  font-family: "Bona", serif;
+}
+.gray img {
+  position: absolute;
+  top: 50%;
+  left: -50%; /* center horizontally */
+  transform: translate(-50%, -50%);
+  height: 210px;
+  width: 180px;
+  z-index: 50;
+  opacity: 1; /* start hidden */
+}
+.gray .img55 {
+  position: absolute;
+  top: 70%;
+  left: 53%;
+  width: 180px;
+  height: 210px;
+
+  overflow: hidden;
+}
+.gray h2 {
+  position: absolute;
+  top: 80%;
+  left: 75%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(to right, #d6b77a, #f7eec8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text; /* for Firefox */
+  color: transparent;
+  font-size: 8rem;
+  text-align: center;
+  font-family: "Bona", serif;
+}
+.all p {
+  position: absolute;
+  top: 120%;
+  left: 25%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(to right, #d6b77a, #f7eec8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text; /* for Firefox */
+  color: transparent;
+  font-size: 3rem;
+  text-align: center;
+  font-family: "Bona", serif;
+}
+.all h4 {
+  position: absolute;
+  top: 110%;
+  left: 75%;
+  transform: translate(-50%, -50%);
+
+  text-align: center;
+}
+.all h5 {
+  position: absolute;
+  top: 130%;
+  left: 75%;
+  transform: translate(-50%, -50%);
+
+  text-align: center;
+}
+
+.all .jor {
+  position: absolute;
+  top: 180%;
+  left: 71%;
+  font-size: 7rem;
+  transform: translate(-50%, -50%);
+  font-family: "Bona", serif;
+  text-align: center;
+  width: 50%;
+  color: white;
+  z-index: 50;
+}
+.all .ney {
+  position: absolute;
+  top: 192%;
+  left: 25%;
+  font-size: 7rem;
+  transform: translate(-50%, -50%);
+  font-family: "Bona", serif;
+  text-align: center;
+  width: 70%;
+  height: 50%;
+  color: white;
+  z-index: 50;
+}
+.all .d {
+  height: 400px;
+  width: 400px;
+
+  position: absolute;
+  top: 180%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.all .a {
+  height: 400px;
+  width: 400px;
+
+  position: absolute;
+  top: 180%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.all .n {
+  height: 400px;
+  width: 400px;
+
+  position: absolute;
+  top: 180%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.all .i {
+  height: 400px;
+  width: 400px;
+
+  position: absolute;
+  top: 180%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.all .s {
+  height: 400px;
+  width: 400px;
+
+  position: absolute;
+  top: 180%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.all .h {
+  height: 400px;
+  width: 400px;
+
+  position: absolute;
+  top: 180%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 1;
+}
+.h img {
+  object-fit: cover;
+}
+.scroll {
+  height: 100vh;
+}
