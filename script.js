@@ -1,7 +1,24 @@
 gsap.registerPlugin(ScrollTrigger);
 
+// Enable GSAP force3D for better performance
+gsap.config({
+  force3D: true,
+});
+
 // Hide welcome text initially
 gsap.set(".welcome-text", { opacity: 0, y: 30 });
+
+// Preload images for better performance
+const images = document.querySelectorAll("img");
+images.forEach((img) => {
+  img.setAttribute("loading", "lazy");
+  if (
+    img.classList.contains("background-img") ||
+    img.classList.contains("img1")
+  ) {
+    img.setAttribute("fetchpriority", "high");
+  }
+});
 
 const tl = gsap.timeline({
   scrollTrigger: {
@@ -175,4 +192,283 @@ gsap.to(".d", {
   rotate: 10,
   ease: "power2.out",
   delay: 10.0, // delay to sync with other animations
+});
+gsap.registerPlugin(ScrollTrigger);
+
+// Get elements
+const sections = document.getElementById("sections");
+const progressBar = document.getElementById("progressBar");
+const currentYear = document.getElementById("currentYear");
+const sectionElements = document.querySelectorAll(".section");
+
+// Calculate total width
+const totalWidth = sectionElements.length * window.innerWidth;
+
+// Set up horizontal scroll
+let tp = gsap.timeline({
+  scrollTrigger: {
+    trigger: ".container",
+    pin: true,
+    scrub: 1,
+    start: "top top",
+    snap: 1 / (sectionElements.length - 1),
+    end: () => `+=${totalWidth}`,
+    onEnter: () => {
+      gsap.to(window, {
+        scrollTo: sections,
+        duration: 1,
+        ease: "power2.inOut",
+      });
+    },
+    onUpdate: (self) => {
+      // Update progress bar
+      const progress = self.progress * 100;
+      progressBar.style.width = `${progress}%`;
+
+      // Update year display
+      const currentSection = Math.floor(self.progress * sectionElements.length);
+      const yearTexts = ["Ancient", "1st-10th", "11th-15th", "Modern"];
+      if (yearTexts[currentSection]) {
+        currentYear.textContent = yearTexts[currentSection];
+      }
+    },
+  },
+});
+
+// Animate horizontal movement
+tp.to(sections, {
+  x: () => -(totalWidth - window.innerWidth),
+  ease: "none",
+});
+
+// Function to update active section
+function updateActiveSection(index) {
+  sectionElements.forEach((section, i) => {
+    if (i === index) {
+      section.classList.add("active");
+    } else {
+      section.classList.remove("active");
+    }
+  });
+}
+
+// Update active section on scroll
+ScrollTrigger.create({
+  trigger: ".container",
+  start: "top top",
+  end: () => `+=${totalWidth}`,
+  onUpdate: (self) => {
+    const currentSection = Math.floor(self.progress * sectionElements.length);
+    updateActiveSection(currentSection);
+  },
+});
+
+// Animate section content on scroll
+sectionElements.forEach((section, index) => {
+  const content = section.querySelector(".section-content");
+  const images = section.querySelectorAll(".main-image, .side-image");
+  const title = section.querySelector(".section-title");
+  const subtitle = section.querySelector(".section-subtitle");
+  const features = section.querySelectorAll(".features li");
+
+  // Set initial state
+  gsap.set([title, subtitle], { opacity: 0, y: 20 });
+  gsap.set(features, { opacity: 0, x: -20 });
+  gsap.set(images, { opacity: 0, scale: 0.98 });
+
+  ScrollTrigger.create({
+    trigger: section,
+    start: "left center",
+    end: "right center",
+    horizontal: true,
+    toggleActions: "play reverse play reverse",
+    onEnter: () => {
+      const tl = gsap.timeline({
+        defaults: { duration: 0.8, ease: "power2.out" },
+      });
+
+      tl.to(title, {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+      })
+        .to(
+          subtitle,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+          },
+          "-=0.4"
+        )
+        .to(
+          features,
+          {
+            opacity: 1,
+            x: 0,
+            stagger: 0.1,
+          },
+          "-=0.4"
+        )
+        .to(
+          images,
+          {
+            opacity: 1,
+            scale: 1,
+            stagger: 0.1,
+            duration: 0.8,
+          },
+          "-=0.6"
+        );
+    },
+    onLeave: () => {
+      gsap.to([title, subtitle], { opacity: 0, y: 20, duration: 0.4 });
+      gsap.to(features, { opacity: 0, x: -20, duration: 0.4 });
+      gsap.to(images, { opacity: 0, scale: 0.98, duration: 0.4 });
+    },
+    onEnterBack: () => {
+      const tl = gsap.timeline({
+        defaults: { duration: 0.8, ease: "power2.out" },
+      });
+
+      tl.to([title, subtitle], { opacity: 1, y: 0, duration: 0.6 })
+        .to(features, { opacity: 1, x: 0, stagger: 0.1 }, "-=0.4")
+        .to(images, { opacity: 1, scale: 1, stagger: 0.1 }, "-=0.6");
+    },
+    onLeaveBack: () => {
+      gsap.to([title, subtitle], { opacity: 0, y: 20, duration: 0.4 });
+      gsap.to(features, { opacity: 0, x: -20, duration: 0.4 });
+      gsap.to(images, { opacity: 0, scale: 0.98, duration: 0.4 });
+    },
+  });
+});
+
+// Enhanced cursor following
+const cursor = document.createElement("div");
+const cursorInner = document.createElement("div");
+cursor.className = "cursor-outer";
+cursorInner.className = "cursor-inner";
+
+cursor.style.cssText = `
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  background: rgba(212, 175, 55, 0.3);
+  border: 1px solid rgba(212, 175, 55, 0.8);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: transform 0.1s ease;
+`;
+
+cursorInner.style.cssText = `
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: rgba(212, 175, 55, 1);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: transform 0.1s ease;
+`;
+
+document.body.appendChild(cursor);
+document.body.appendChild(cursorInner);
+
+document.addEventListener("mousemove", (e) => {
+  gsap.to(cursor, {
+    x: e.clientX - 10,
+    y: e.clientY - 10,
+    duration: 0.3,
+    ease: "power2.out",
+  });
+  gsap.to(cursorInner, {
+    x: e.clientX - 3,
+    y: e.clientY - 3,
+    duration: 0.1,
+    ease: "power2.out",
+  });
+});
+
+// Hide cursor when mouse leaves window
+document.addEventListener("mouseleave", () => {
+  gsap.to([cursor, cursorInner], {
+    opacity: 0,
+    duration: 0.3,
+  });
+});
+
+document.addEventListener("mouseenter", () => {
+  gsap.to([cursor, cursorInner], {
+    opacity: 1,
+    duration: 0.3,
+  });
+});
+
+// Add hover effects for interactive elements
+const interactiveElements = document.querySelectorAll(
+  "a, .timeline-dot, button, input, .arch, .hero-copy"
+);
+interactiveElements.forEach((el) => {
+  el.addEventListener("mouseenter", () => {
+    gsap.to(cursor, {
+      scale: 1.5,
+      duration: 0.3,
+      backgroundColor: "rgba(212, 175, 55, 0.15)",
+    });
+    gsap.to(cursorInner, {
+      scale: 0.5,
+      duration: 0.3,
+    });
+    if (el.tagName.toLowerCase() === "a") {
+      el.style.transition = "color 0.3s ease";
+      el.style.color = "#d6b77a";
+    }
+  });
+
+  el.addEventListener("mouseleave", () => {
+    gsap.to(cursor, {
+      scale: 1,
+      duration: 0.3,
+      backgroundColor: "rgba(212, 175, 55, 0.3)",
+    });
+    gsap.to(cursorInner, {
+      scale: 1,
+      duration: 0.3,
+    });
+    if (el.tagName.toLowerCase() === "a") {
+      el.style.color = "";
+    }
+  });
+});
+
+// Preload animations
+gsap.set(".section-title", { opacity: 0, y: 100 });
+gsap.set(".section-subtitle", { opacity: 0, x: -50 });
+gsap.set(".features li", { opacity: 0, x: -30 });
+
+// Initial animation
+gsap.to(".section-title", {
+  opacity: 1,
+  y: 0,
+  duration: 1.5,
+  ease: "power3.out",
+  delay: 0.5,
+});
+gsap.to(".section-subtitle", {
+  opacity: 1,
+  x: 0,
+  duration: 1,
+  ease: "power2.out",
+  delay: 0.7,
+});
+gsap.to(".features li", {
+  opacity: 1,
+  x: 0,
+  duration: 0.8,
+  stagger: 0.2,
+  ease: "power2.out",
+  delay: 1,
 });
