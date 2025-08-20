@@ -715,3 +715,26 @@ body {
     font-size: clamp(2.5rem, 4vw, 4rem);
   }
 }
+.num {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 50px; /* small spacing above bottom */
+  padding-bottom: 100px; /* some space at the bottom */
+}
+
+.num h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 3rem;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1rem 2rem;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+
+  transform: translateY(150%);
+  scale: 1; /* initial scale */
+}

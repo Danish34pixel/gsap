@@ -43,6 +43,7 @@ tl.to(
     height: "100vh",
     borderRadius: "0%",
     ease: "power3.out",
+    transformOrigin: "center center",
   },
   0
 )
@@ -471,4 +472,17 @@ gsap.to(".features li", {
   stagger: 0.2,
   ease: "power2.out",
   delay: 1,
+});
+// (Removed duplicate year animation; consolidated lower in file to target `.num h1`)
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.to(".num h1", {
+  scrollTrigger: {
+    trigger: ".num",
+    start: "top bottom", // start when top of .num enters viewport
+    end: "bottom top", // end when bottom of .num reaches top
+    scrub: true, // tie animation to scroll
+  },
+  scale: 10, // final scale
+  ease: "power1.out",
 });
