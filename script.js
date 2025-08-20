@@ -479,10 +479,28 @@ gsap.registerPlugin(ScrollTrigger);
 gsap.to(".num h1", {
   scrollTrigger: {
     trigger: ".num",
-    start: "top bottom", // start when top of .num enters viewport
+    start: "bottom bottom", // start when bottom of .num enters viewport
     end: "bottom top", // end when bottom of .num reaches top
     scrub: true, // tie animation to scroll
   },
-  scale: 10, // final scale
+  scale: 35, // final scale
   ease: "power1.out",
+  opacity: 0,
+});
+gsap.registerPlugin(ScrollTrigger);
+
+const obj = { value: 2016 }; // starting number
+
+gsap.to(obj, {
+  value: 2024, // ending number
+  scrollTrigger: {
+    trigger: ".num",
+    start: "top bottom", // when .num enters viewport
+    end: "bottom top", // when .num leaves viewport
+    scrub: true, // tie to scroll
+  },
+  ease: "none",
+  onUpdate: () => {
+    document.querySelector(".num h1").textContent = Math.floor(obj.value);
+  },
 });
